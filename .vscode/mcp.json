@@ -1,0 +1,27 @@
+{
+  "servers": {
+    "github": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-github"
+      ],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "${env:GITHUB_PERSONAL_ACCESS_TOKEN}"
+      }
+    },
+    "jira": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "mcp-atlassian"
+      ],
+      "env": {
+        "JIRA_URL": "https://soumyarathi57.atlassian.net/",
+        "JIRA_USERNAME": "soumyarathi57@gmail.com",
+        "JIRA_API_TOKEN": "${env:JIRA_API_ACCESS_TOKEN}"
+      }
+    }
+  }
+}
