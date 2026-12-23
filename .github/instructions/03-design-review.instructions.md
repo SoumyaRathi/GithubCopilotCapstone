@@ -6,7 +6,7 @@ Agent: `.github/agents/03-design-review.agent.md`
 Assess the approved architecture for implementation readiness and write `docs/<story-id>/03-design-review.md`.
 
 ## Inputs
-Approved `02-architecture.md`; `01-requirements.md` for coverage; relevant repo files (for example `tests/validate-story.ps1`, `README.md`) to catch conflicts.
+Approved `02-architecture.md`; `01-requirements.md` for coverage; relevant repo files (for example `README.md`) to catch conflicts.
 
 ## Steps
 1. Verify stage 02 is `approved`.

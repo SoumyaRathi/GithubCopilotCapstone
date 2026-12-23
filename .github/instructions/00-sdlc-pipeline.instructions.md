@@ -19,7 +19,7 @@ Orchestrate one Jira story through stages 01-08 in strict order.
 - Do not create or edit hook definitions unless asked.
 
 ## State file
-Per stage record: `status`, `approval`, `approver`, `artifact`, `updated`. Append exactly one `history` entry per approved stage; never duplicate. Use the stage keys `requirements`, `architecture`, `design-review`, `implementation-planner`, `implementation`, `code-review`, `verification`, `pr-creator` (`tests/validate-story.ps1` reads `code-review`).
+Per stage record: `status`, `approval`, `approver`, `artifact`, `updated`. Append exactly one `history` entry per approved stage; never duplicate. Use the stage keys `requirements`, `architecture`, `design-review`, `implementation-planner`, `implementation`, `code-review`, `verification`, `pr-creator`.
 
 ## Output each turn
 Current stage, status, artifact path, evidence, risks, next action, and the exact approval reply needed.

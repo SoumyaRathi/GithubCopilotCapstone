@@ -7,8 +7,8 @@ Confirm completeness and release readiness and write `docs/<story-id>/07-verific
 
 ## Steps
 1. Verify stage 06 is `approved` and `pipeline-state.json` has `code-review.approval = approved`.
-2. Use `.github/skills/07-release-verification-skill.md`: run `./tests/validate-story.ps1 -JiraId <story-id>` and the project test suite.
-3. Report Pass only if both succeed; otherwise Fail with each failing check.
+2. Use `.github/skills/07-release-verification-skill.md`: confirm the stage 01-06 artifacts exist and are `approved`, and run the project test suite (`npm test`).
+3. Report Pass only if both checks succeed; otherwise Fail with each failing check.
 4. Include: validation evidence, approval chain for stages 01-06, requirement and acceptance traceability, open items, risk summary, readiness statement.
 
 ## Rules
