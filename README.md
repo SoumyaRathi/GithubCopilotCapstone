@@ -1,64 +1,88 @@
-# KAN-143 — Manage ToDo Tasks
+# Pro To-Do Application
 
-A small web app to create, view, edit, delete and complete ToDo tasks. Tasks are saved on the server, so they remain after a page refresh or server restart.
+A modern, full-featured To-Do application built with Node.js, Express, and a beautiful HTML/CSS frontend. This project is perfect for beginners and open source contributors who want to learn about full-stack web development without a database—data is stored in JSON files for simplicity.
 
-## Prerequisites
+## 🚀 Features
+- User authentication (Sign Up & Login with Name, Email, Password)
+- Session management (shows who is logged in)
+- Add, edit, delete, and toggle completion of to-dos
+- Each user has their own to-do list
+- Responsive, modern UI with floating labels and glassmorphism
+- Search, filter, and sort todos
+- Overdue filter
+- All data stored in JSON files (no database required)
+- Clean code, easy to extend and contribute
 
-- Node.js 24 or newer (uses the built-in `node:sqlite` module, which prints an experimental warning)
+## 🛠️ Tech Stack
+- **Frontend:** HTML, CSS (Poppins font, glassmorphism, responsive design), Vanilla JS
+- **Backend:** Node.js, Express.js, CORS
+- **Other:**
+  - Data storage: JSON files (`users.json`, `todos.json`, `sessions.json`)
+  - Dev tools: nodemon, supertest
 
-## Run
+## 📸 Project Glimpse
+<img width="1907" height="906" alt="image" src="https://github.com/user-attachments/assets/c5f032d9-553b-4f91-97b2-d1180c301b75" />
+<img width="1907" height="906" alt="image" src="https://github.com/user-attachments/assets/7aa8098e-6664-4273-bd54-ae32bd852732" />
+<img width="1907" height="906" alt="image" src="https://github.com/user-attachments/assets/34f74594-7d5c-4c85-85b2-50ef5e60ddb9" />
+<img width="1907" height="906" alt="image" src="https://github.com/user-attachments/assets/1fdc2b48-3263-4a63-9d2e-467ff7a0e3f7" />
 
-```
-npm install
-npm start
-```
 
-Open http://localhost:3000. Register an account, log in, then manage your tasks.
 
-| Variable | Default | Purpose |
-|---|---|---|
-| `PORT` | `3000` | HTTP port |
-| `DB_FILE` | `data/todo.db` | SQLite database file (the `data/` folder is git-ignored) |
-| `NODE_ENV` | — | Set to `production` to mark the session cookie `Secure` (requires HTTPS) |
 
-## Test
 
-```
-npm test
-```
+## 📦 Getting Started
 
-Tests use `node:test`, each with its own isolated database; the restart test uses a temporary file-backed database.
+### Prerequisites
+- [Node.js](https://nodejs.org/) (v14 or higher recommended)
+- npm (comes with Node.js)
 
-## Behavior
+### Setup Instructions
+1. **Fork this repo** or **Download ZIP**.
+2. Open the folder in your favorite code editor.
+3. Install dependencies:
+   ```bash
+   npm install
+   ```
+4. Start the server:
+   ```bash
+   npm start
+   ```
+5. Open your browser and go to [http://localhost:3000](http://localhost:3000)
 
-- Title: required, 1–100 characters. Description: optional, up to 1000 characters.
-- Priority: `P1` (highest), `P2` or `P3` (lowest). Tasks created without one get `P3`.
-- New tasks start as pending. By default tasks are listed newest first, completed and pending together.
-- Due date: optional, a calendar date without a time (`YYYY-MM-DD`, years 1000–9999). Past dates are allowed.
-- The list can be filtered by priority and by due date, and sorted by priority: `P1`, then `P2`, then `P3`, newest first within the same priority. The choices reset on logout or page reload.
-- **Overdue** is a due date before today. **Due soon** is today through 7 days from today, inclusive. "Today" is the browser's local date. Tasks without a due date appear in neither.
-- Completed tasks are included in the due filters, so a completed task with a past date appears under Overdue.
-- Editing changes title, description, priority and due date. On update, the title is required; an omitted `description`, `priority` or `dueDate` keeps the stored value, an empty `description` clears it, and an empty or `null` `dueDate` clears it.
-- A saved task that does not match the selected filters is hidden until they change.
-- Deleting is permanent and asks for confirmation.
-- Each user sees only their own tasks. Another user's task returns 404.
-- Databases created before priorities existed are upgraded at startup; existing tasks get `P3`. Back up the database file first.
-- Databases created before due dates existed are upgraded the same way; existing tasks have no due date.
+## ✨ Usage
+- **Sign Up:** Register with your name, email, and password.
+- **Login:** Use your email and password to log in.
+- **Manage To-Dos:** Add, edit, delete, and mark to-dos as complete/incomplete.
+- **Search/Filter/Sort:** Use the controls to find and organize your tasks.
+- **Session:** The app shows who is logged in in the header.
 
-## API
+## 🤝 Contributing
+We welcome contributions! To get started:
+1. Fork the repository.
+2. Create a new branch: `git checkout -b feature/your-feature-name`
+3. Make your changes and commit: `git commit -m 'Add some feature'`
+4. Push to your fork: `git push origin feature/your-feature-name`
+5. Open a Pull Request describing your changes.
 
-| Method & path | Notes |
-|---|---|
-| `POST /api/auth/register`, `POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/auth/me` | Session cookie (`HttpOnly`, `SameSite=Strict`, 7 days) |
-| `GET /api/tasks`, `POST /api/tasks` | List / create. `POST` accepts optional `priority` and `dueDate` |
-| `GET /api/tasks?priority=P1&sort=priority` | Both parameters are optional. `priority` is `P1`, `P2` or `P3` (omit for all); `sort` is `priority`. Other values return 400 |
-| `GET /api/tasks?due=soon&today=2026-05-01` | `due` is `soon` or `overdue`; `today` (the caller's local date) is required with it. Combines with `priority` and `sort`. Invalid values return 400 |
-| `PUT /api/tasks/:id` | Edit title/description/priority/dueDate |
-| `PATCH /api/tasks/:id/status` | Body `{ "completed": true\|false }` |
-| `DELETE /api/tasks/:id` | Permanent delete |
+**Contribution Guidelines:**
+- Write clean, readable code and add comments where helpful.
+- Update documentation as needed.
+- For major changes, open an issue first to discuss what you’d like to change.
+- Be respectful and constructive in code reviews and discussions.
 
-## Operational limits
+## 📄 License
+This project is licensed under the ISC License. See the [LICENSE](LICENSE) file for details.
 
-- Single process with a single local SQLite file; not intended for multiple server instances.
-- The authentication rate limiter is in memory and resets when the server restarts.
-- `node:sqlite` is experimental in Node 24; database access is isolated in `src/db.js`.
+## 🔮 Future Scope
+- Add persistent database support (MongoDB, PostgreSQL, etc.)
+- Add user profile and password reset features
+- Add due dates, reminders, and notifications
+- Add drag-and-drop for task reordering
+- Add mobile app (React Native or Flutter)
+- Add dark mode and more themes
+- Add unit and integration tests
+- Add deployment scripts for cloud platforms
+
+## ⭐️ Star this repo if you found it helpful!
+
+Happy coding! 🌟
