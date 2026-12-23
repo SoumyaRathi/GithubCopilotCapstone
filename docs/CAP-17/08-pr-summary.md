@@ -1,6 +1,8 @@
 # CAP-17 — Pull Request Summary
 
-**Status:** Approved (PR created, awaiting manual review and merge)
+**Status:** Approved (PR merged)
+
+**Merge:** merged into `main` at 2026-12-23T15:19:23Z as `f9cfb65056e5b0e139a8cde240bcdae406290c9e`, on the user's request ("please merge this PR and push"). `npm test` on the merged `main`: 35 passed, 0 failed.
 
 ## Pull request
 

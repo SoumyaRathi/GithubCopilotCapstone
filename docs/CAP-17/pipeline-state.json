@@ -1,7 +1,7 @@
 {
   "storyId": "CAP-17",
   "currentStage": "08",
-  "updatedAt": "2026-12-23T20:25:33+05:30",
+  "updatedAt": "2026-12-23T20:48:52+05:30",
   "context": {
     "jiraStatus": "To Do",
     "repository": "SoumyaRathi/GithubCopilotCapstone",
@@ -148,7 +148,9 @@
     "number": 5,
     "url": "https://github.com/SoumyaRathi/GithubCopilotCapstone/pull/5",
     "headBranch": "feature/CAP-17-todo-due-dates",
-    "featureCommit": "01f3b56389202a1194b540b83b613042c8299508"
+    "featureCommit": "01f3b56389202a1194b540b83b613042c8299508",
+    "mergeCommit": "f9cfb65056e5b0e139a8cde240bcdae406290c9e",
+    "mergedAt": "2026-12-23T15:19:23Z"
   },
-  "nextAction": "Pipeline complete. PR #5 awaits manual review and merge."
+  "nextAction": "Pipeline complete. PR #5 merged into main."
 }
