@@ -17,8 +17,8 @@ Use read/search/edit and approved handoff tools.
 # Expected Output
 Architecture artifact, approval status, design decisions, and risks.
 # Instructions
-Follow `instructions/02-architecture.instructions.md`.
+Follow `.github/instructions/02-architecture.instructions.md`.
 # Prompt
-Default prompt: `prompts/02-architecture.prompt.md`.
+Default prompt: `.github/prompts/02-architecture.prompt.md`.
 # Skill
 Use `skills/02-architecture-design-skill.md` to produce a traceable architecture.

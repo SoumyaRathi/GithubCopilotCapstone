@@ -13,12 +13,12 @@ Validate required Jira fields and prepare the requirements artifact.
 # Action
 Retrieve and verify story metadata, block on missing data, create the requirements artifact, and record the approval decision.
 # Skill
-Use `skills/01-jira-retrieval-skill.md` to retrieve Jira story data before generating requirements.
+Use `.github/skills/01-jira-retrieval-skill.md` to retrieve Jira story data before generating requirements.
 # Tools
 Use Jira MCP, read/search/edit, and approved handoff tools.
 # Expected Output
 Requirements artifact, approval status, evidence, and open questions.
 # Instructions
-Follow `instructions/01-requirements.instructions.md`.
+Follow `.github/instructions/01-requirements.instructions.md`.
 # Prompt
-Default prompt: `prompts/01-requirements.prompt.md`.
+Default prompt: `.github/prompts/01-requirements.prompt.md`.

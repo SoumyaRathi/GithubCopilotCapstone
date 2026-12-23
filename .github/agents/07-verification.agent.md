@@ -17,8 +17,8 @@ Use read/search/edit/execute and approved handoff tools.
 # Expected Output
 Verification report artifact, validation evidence, readiness decision, and risk summary.
 # Instructions
-Follow `instructions/07-verification.instructions.md`.
+Follow `.github/instructions/07-verification.instructions.md`.
 # Prompt
-Default prompt: `prompts/07-verification.prompt.md`.
+Default prompt: `.github/prompts/07-verification.prompt.md`.
 # Skill
-Use `skills/07-release-verification-skill.md` to verify readiness.
+Use `.github/skills/07-release-verification-skill.md` to verify readiness.

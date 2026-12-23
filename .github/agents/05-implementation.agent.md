@@ -17,8 +17,8 @@ Use read/search/edit/execute and approved handoff tools.
 # Expected Output
 Implementation summary artifact, changed files, validation results, and approval status.
 # Instructions
-Follow `instructions/05-implementation.instructions.md`.
+Follow `.github/instructions/05-implementation.instructions.md`.
 # Prompt
-Default prompt: `prompts/05-implementation.prompt.md`.
+Default prompt: `.github/prompts/05-implementation.prompt.md`.
 # Skill
-Use `skills/05-local-implementation-skill.md` to build and validate locally.
+Use `.github/skills/05-local-implementation-skill.md` to build and validate locally.
