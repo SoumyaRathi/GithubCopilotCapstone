@@ -2,7 +2,9 @@ body { font-family: system-ui, sans-serif; background: #f4f5f7; margin: 0; color
 main { max-width: 640px; margin: 2rem auto; padding: 0 1rem; }
 form { display: flex; flex-direction: column; gap: .75rem; background: #fff; padding: 1rem; border-radius: 8px; margin-bottom: 1rem; }
 label { display: flex; flex-direction: column; gap: .25rem; font-size: .9rem; }
-input, textarea { padding: .5rem; font: inherit; }
+input, textarea, select { padding: .5rem; font: inherit; }
+.list-controls { margin-bottom: 1rem; flex-wrap: wrap; }
+.priority { font-size: .8rem; font-weight: 600; color: #333; }
 button { padding: .5rem .9rem; cursor: pointer; }
 .row { display: flex; gap: .5rem; align-items: center; }
 .between { justify-content: space-between; margin-bottom: 1rem; }

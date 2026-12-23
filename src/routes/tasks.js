@@ -2,6 +2,7 @@ const express = require('express');
 const {
   validateNewTask,
   validateTaskUpdate,
+  validateListQuery,
   validateStatus,
   validateId,
 } = require('../validation');
@@ -10,7 +11,9 @@ function tasksRoutes(taskService) {
   const router = express.Router();
   const notFound = (res) => res.status(404).json({ error: 'Task not found' });
 
-  router.get('/', (req, res) => res.json(taskService.list(req.user.id)));
+  router.get('/', (req, res) => {
+    res.json(taskService.list(req.user.id, validateListQuery(req.query)));
+  });
 
   router.post('/', (req, res) => {
     res.status(201).json(taskService.create(req.user.id, validateNewTask(req.body)));

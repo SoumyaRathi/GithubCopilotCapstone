@@ -23,7 +23,13 @@
     return data;
   }
 
+  // Only the response to the latest list request is rendered.
+  let listRequest = 0;
+
   function showLoggedOut() {
+    listRequest += 1;
+    $('filter-priority').value = '';
+    $('sort-tasks').value = '';
     $('auth-section').hidden = false;
     $('app-section').hidden = true;
   }
@@ -62,6 +68,10 @@
     status.className = 'status';
     status.textContent = task.completed ? 'Completed' : 'Pending';
 
+    const priority = document.createElement('span');
+    priority.className = 'priority';
+    priority.textContent = `Priority: ${task.priority}`;
+
     const desc = document.createElement('p');
     desc.className = 'desc';
     desc.textContent = task.description;
@@ -77,6 +87,7 @@
         $('task-id').value = task.id;
         $('task-title').value = task.title;
         $('task-description').value = task.description;
+        $('task-priority').value = task.priority;
         $('task-submit').textContent = 'Save changes';
         $('task-cancel').hidden = false;
         $('task-title').focus();
@@ -88,18 +99,27 @@
       })
     );
 
-    li.append(title, status, desc, actions);
+    li.append(title, status, priority, desc, actions);
     return li;
   }
 
   async function loadTasks() {
+    const request = ++listRequest;
+    const filter = $('filter-priority').value;
+    const params = new URLSearchParams();
+    if (filter) params.set('priority', filter);
+    if ($('sort-tasks').value) params.set('sort', $('sort-tasks').value);
+    const query = params.toString();
     try {
-      const tasks = await api('GET', '/api/tasks');
+      const tasks = await api('GET', query ? `/api/tasks?${query}` : '/api/tasks');
+      if (request !== listRequest) return;
       const list = $('task-list');
       list.replaceChildren(...tasks.map(renderTask));
+      $('empty').textContent = filter ? 'No tasks match this filter.' : 'No tasks yet.';
       $('empty').hidden = tasks.length > 0;
     } catch (e) {
-      showMessage(e.message);
+      // A 401 logs out (which bumps listRequest); its message must still be shown.
+      if (request === listRequest || $('app-section').hidden) showMessage(e.message);
     }
   }
 
@@ -133,12 +153,18 @@
   });
 
   $('task-cancel').addEventListener('click', resetForm);
+  $('filter-priority').addEventListener('change', loadTasks);
+  $('sort-tasks').addEventListener('change', loadTasks);
 
   $('task-form').addEventListener('submit', async (e) => {
     e.preventDefault();
     showMessage('');
     const id = $('task-id').value;
-    const payload = { title: $('task-title').value, description: $('task-description').value };
+    const payload = {
+      title: $('task-title').value,
+      description: $('task-description').value,
+      priority: $('task-priority').value,
+    };
     try {
       if (id) await api('PUT', `/api/tasks/${id}`, payload);
       else await api('POST', '/api/tasks', payload);

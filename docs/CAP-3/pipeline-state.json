@@ -1,0 +1,133 @@
+{
+  "storyId": "CAP-3",
+  "currentStage": "08",
+  "updatedAt": "2026-12-23T19:28:20+05:30",
+  "context": {
+    "jiraStatus": "To Do",
+    "repositoryStatus": "workspace is not a Git repository; PR prepared from a temporary clone",
+    "repository": "SoumyaRathi/GithubCopilotCapstone",
+    "baseBranch": "main"
+  },
+  "stages": [
+    {
+      "stage": "requirements",
+      "status": "approved",
+      "approval": "approved",
+      "approver": "User (explicit approval in conversation)",
+      "artifact": "docs/CAP-3/01-requirements.md",
+      "updated": "2026-12-23T18:28:30+05:30"
+    },
+    {
+      "stage": "architecture",
+      "status": "approved",
+      "approval": "approved",
+      "approver": "User (explicit approval in conversation)",
+      "artifact": "docs/CAP-3/02-architecture.md",
+      "updated": "2026-12-23T18:32:43+05:30"
+    },
+    {
+      "stage": "design-review",
+      "status": "approved",
+      "approval": "approved",
+      "approver": "User (explicit approval in conversation)",
+      "artifact": "docs/CAP-3/03-design-review.md",
+      "updated": "2026-12-23T18:37:25+05:30"
+    },
+    {
+      "stage": "implementation-planner",
+      "status": "approved",
+      "approval": "approved",
+      "approver": "User (explicit approval in conversation)",
+      "artifact": "docs/CAP-3/04-impl-plan.md",
+      "updated": "2026-12-23T18:38:08+05:30"
+    },
+    {
+      "stage": "implementation",
+      "status": "approved",
+      "approval": "approved",
+      "approver": "User (explicit approval in conversation)",
+      "artifact": "docs/CAP-3/05-implementation-summary.md",
+      "updated": "2026-12-23T19:23:49+05:30"
+    },
+    {
+      "stage": "code-review",
+      "status": "approved",
+      "approval": "approved",
+      "approver": "User (explicit approval in conversation)",
+      "artifact": "docs/CAP-3/06-code-review.md",
+      "updated": "2026-12-23T19:25:38+05:30"
+    },
+    {
+      "stage": "verification",
+      "status": "approved",
+      "approval": "approved",
+      "approver": "User (explicit approval in conversation)",
+      "artifact": "docs/CAP-3/07-verification-report.md",
+      "updated": "2026-12-23T19:28:20+05:30"
+    }
+  ],
+  "risks": [
+    "Test scenarios and Phase 1 impacted files list are missing from CAP-3.",
+    "Schema migration must preserve existing data.",
+    "Target repository and branch must be confirmed before stage 08."
+  ],
+  "history": [
+    {
+      "stage": "requirements",
+      "status": "approved",
+      "artifact": "docs/CAP-3/01-requirements.md",
+      "approver": "User (explicit approval in conversation)",
+      "evidence": "User message: \"Approve CAP-3 requirements\".",
+      "timestamp": "2026-12-23T18:28:30+05:30"
+    },
+    {
+      "stage": "architecture",
+      "status": "approved",
+      "artifact": "docs/CAP-3/02-architecture.md",
+      "approver": "User (explicit approval in conversation)",
+      "evidence": "User message: \"Approve CAP-3 architecture\".",
+      "timestamp": "2026-12-23T18:32:43+05:30"
+    },
+    {
+      "stage": "design-review",
+      "status": "approved",
+      "artifact": "docs/CAP-3/03-design-review.md",
+      "approver": "User (explicit approval in conversation)",
+      "evidence": "User message: \"Approve CAP-3 design review\".",
+      "timestamp": "2026-12-23T18:37:25+05:30"
+    },
+    {
+      "stage": "implementation-planner",
+      "status": "approved",
+      "artifact": "docs/CAP-3/04-impl-plan.md",
+      "approver": "User (explicit approval in conversation)",
+      "evidence": "User message: \"Approve CAP-3 implementation plan\".",
+      "timestamp": "2026-12-23T18:38:08+05:30"
+    },
+    {
+      "stage": "implementation",
+      "status": "approved",
+      "artifact": "docs/CAP-3/05-implementation-summary.md",
+      "approver": "User (explicit approval in conversation)",
+      "evidence": "User message: \"Approve CAP-3 implementation\".",
+      "timestamp": "2026-12-23T19:23:49+05:30"
+    },
+    {
+      "stage": "code-review",
+      "status": "approved",
+      "artifact": "docs/CAP-3/06-code-review.md",
+      "approver": "User (explicit approval in conversation)",
+      "evidence": "User message: \"Approve CAP-3 code review\".",
+      "timestamp": "2026-12-23T19:25:38+05:30"
+    },
+    {
+      "stage": "verification",
+      "status": "approved",
+      "artifact": "docs/CAP-3/07-verification-report.md",
+      "approver": "User (explicit approval in conversation)",
+      "evidence": "User message: \"Approve CAP-3 release readiness and create the PR to SoumyaRathi/GithubCopilotCapstone, base main\".",
+      "timestamp": "2026-12-23T19:28:20+05:30"
+    }
+  ],
+  "nextAction": "Create the pull request (stage 08)."
+}
