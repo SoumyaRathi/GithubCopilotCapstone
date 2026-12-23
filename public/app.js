@@ -29,6 +29,7 @@
   function showLoggedOut() {
     listRequest += 1;
     $('filter-priority').value = '';
+    $('filter-due').value = '';
     $('sort-tasks').value = '';
     $('auth-section').hidden = false;
     $('app-section').hidden = true;
@@ -72,6 +73,11 @@
     priority.className = 'priority';
     priority.textContent = `Priority: ${task.priority}`;
 
+    const due = document.createElement('span');
+    due.className = 'due';
+    due.textContent = task.dueDate ? `Due: ${task.dueDate}` : '';
+    due.hidden = !task.dueDate;
+
     const desc = document.createElement('p');
     desc.className = 'desc';
     desc.textContent = task.description;
@@ -88,6 +94,7 @@
         $('task-title').value = task.title;
         $('task-description').value = task.description;
         $('task-priority').value = task.priority;
+        $('task-due').value = task.dueDate || '';
         $('task-submit').textContent = 'Save changes';
         $('task-cancel').hidden = false;
         $('task-title').focus();
@@ -99,8 +106,15 @@
       })
     );
 
-    li.append(title, status, priority, desc, actions);
+    li.append(title, status, priority, due, desc, actions);
     return li;
+  }
+
+  // Local calendar date; toISOString would give the UTC date.
+  function localToday() {
+    const now = new Date();
+    const pad = (n) => String(n).padStart(2, '0');
+    return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
   }
 
   async function loadTasks() {
@@ -108,6 +122,11 @@
     const filter = $('filter-priority').value;
     const params = new URLSearchParams();
     if (filter) params.set('priority', filter);
+    const dueFilter = $('filter-due').value;
+    if (dueFilter) {
+      params.set('due', dueFilter);
+      params.set('today', localToday());
+    }
     if ($('sort-tasks').value) params.set('sort', $('sort-tasks').value);
     const query = params.toString();
     try {
@@ -115,7 +134,7 @@
       if (request !== listRequest) return;
       const list = $('task-list');
       list.replaceChildren(...tasks.map(renderTask));
-      $('empty').textContent = filter ? 'No tasks match this filter.' : 'No tasks yet.';
+      $('empty').textContent = filter || dueFilter ? 'No tasks match this filter.' : 'No tasks yet.';
       $('empty').hidden = tasks.length > 0;
     } catch (e) {
       // A 401 logs out (which bumps listRequest); its message must still be shown.
@@ -153,7 +172,9 @@
   });
 
   $('task-cancel').addEventListener('click', resetForm);
+  $('task-due-clear').addEventListener('click', () => { $('task-due').value = ''; });
   $('filter-priority').addEventListener('change', loadTasks);
+  $('filter-due').addEventListener('change', loadTasks);
   $('sort-tasks').addEventListener('change', loadTasks);
 
   $('task-form').addEventListener('submit', async (e) => {
@@ -164,6 +185,7 @@
       title: $('task-title').value,
       description: $('task-description').value,
       priority: $('task-priority').value,
+      dueDate: $('task-due').value,
     };
     try {
       if (id) await api('PUT', `/api/tasks/${id}`, payload);

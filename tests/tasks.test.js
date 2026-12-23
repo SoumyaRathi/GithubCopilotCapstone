@@ -136,7 +136,9 @@ test('AC-6 tasks persist across application restart (file-backed)', async () => 
     let s = await startServer({ file });
     let c = client(s.base);
     await c.signUp();
-    const t = (await c.request('POST', '/api/tasks', { title: 'persist me', description: 'd', priority: 'P1' })).body;
+    const t = (await c.request('POST', '/api/tasks', {
+      title: 'persist me', description: 'd', priority: 'P1', dueDate: '2026-05-01',
+    })).body;
     await c.request('PATCH', `/api/tasks/${t.id}/status`, { completed: true });
     await s.close();
 
@@ -149,6 +151,7 @@ test('AC-6 tasks persist across application restart (file-backed)', async () => 
     assert.equal(list[0].title, 'persist me');
     assert.equal(list[0].completed, true);
     assert.equal(list[0].priority, 'P1');
+    assert.equal(list[0].dueDate, '2026-05-01');
     await s.close();
   } finally {
     cleanup();
@@ -239,6 +242,129 @@ test('priority: filtered and sorted lists stay scoped to the owner', async () =>
     assert.deepEqual((await bob.request('GET', '/api/tasks?sort=priority')).body, []);
   } finally {
     await s.close();
+  }
+});
+
+test('due date: create, keep, change and clear', () =>
+  withUser(async (c) => {
+    assert.equal((await c.request('POST', '/api/tasks', { title: 'none' })).body.dueDate, null);
+    assert.equal((await c.request('POST', '/api/tasks', { title: 'empty', dueDate: '' })).body.dueDate, null);
+    const t = (await c.request('POST', '/api/tasks', { title: 'x', dueDate: '2028-02-29' })).body;
+    assert.equal(t.dueDate, '2028-02-29');
+    const put = async (body) =>
+      (await c.request('PUT', `/api/tasks/${t.id}`, { title: 'x', ...body })).body.dueDate;
+    assert.equal(await put({}), '2028-02-29');
+    assert.equal(await put({ dueDate: '2000-01-01' }), '2000-01-01');
+    assert.equal(await put({ dueDate: null }), null);
+    assert.equal(await put({ dueDate: '2026-05-01' }), '2026-05-01');
+    assert.equal(await put({ dueDate: '' }), null);
+  }));
+
+test('due date: invalid values are rejected without changes', () =>
+  withUser(async (c) => {
+    const t = (await c.request('POST', '/api/tasks', { title: 'x', dueDate: '2026-05-01' })).body;
+    const bad = [
+      '2026-02-30', '2027-02-29', '2026-13-01', '2026-1-1', '0999-01-01', '10000-01-01',
+      '2026-05-01T10:00:00Z', ' 2026-05-01', "2026-05-01' OR 1=1", ['2026-05-01'], {}, 20260501,
+    ];
+    for (const dueDate of bad) {
+      const label = JSON.stringify(dueDate);
+      assert.equal((await c.request('POST', '/api/tasks', { title: 'bad', dueDate })).status, 400, label);
+      assert.equal((await c.request('PUT', `/api/tasks/${t.id}`, { title: 'bad', dueDate })).status, 400, label);
+    }
+    assert.deepEqual((await c.request('GET', '/api/tasks')).body, [t]);
+  }));
+
+test('due filters: boundaries, completed tasks, and combination with priority and sort', () =>
+  withUser(async (c) => {
+    const tasks = [
+      ['yesterday', '2026-12-27', 'P3'],
+      ['today', '2026-12-28', 'P2'],
+      ['day7', '2027-01-04', 'P1'],
+      ['day8', '2027-01-05', 'P1'],
+      ['none', null, 'P1'],
+      ['done-late', '2026-01-01', 'P1'],
+    ];
+    for (const [title, dueDate, priority] of tasks) {
+      const { body } = await c.request('POST', '/api/tasks', { title, dueDate, priority });
+      if (title === 'done-late') await c.request('PATCH', `/api/tasks/${body.id}/status`, { completed: true });
+    }
+    const titles = async (query) =>
+      (await c.request('GET', `/api/tasks?today=2026-12-28&${query}`)).body.map((t) => t.title);
+    assert.deepEqual(await titles('due=overdue'), ['done-late', 'yesterday']);
+    assert.deepEqual(await titles('due=soon'), ['day7', 'today']);
+    assert.deepEqual(await titles('due=soon&priority=P2'), ['today']);
+    assert.deepEqual(await titles('due=overdue&sort=priority'), ['done-late', 'yesterday']);
+    assert.equal((await titles('')).length, tasks.length);
+  }));
+
+test('due filters: leap day and last supported date', () =>
+  withUser(async (c) => {
+    for (const dueDate of ['2028-02-29', '2028-03-06', '2028-03-07', '9999-12-31']) {
+      await c.request('POST', '/api/tasks', { title: dueDate, dueDate });
+    }
+    const soon = async (today) =>
+      (await c.request('GET', `/api/tasks?due=soon&today=${today}`)).body.map((t) => t.title);
+    assert.deepEqual(await soon('2028-02-28'), ['2028-03-06', '2028-02-29']);
+    assert.deepEqual(await soon('9999-12-31'), ['9999-12-31']);
+  }));
+
+test('due filters: invalid query values return 400', () =>
+  withUser(async (c) => {
+    const bad = [
+      'due=', 'due=later', 'due=soon', 'due=soon&today=', 'due=soon&today=2026-02-30',
+      'due=soon&due=overdue&today=2026-05-01', 'due=soon&today=2026-05-01&today=2026-05-02',
+    ];
+    for (const query of bad) {
+      assert.equal((await c.request('GET', `/api/tasks?${query}`)).status, 400, query);
+    }
+    assert.equal((await c.request('GET', '/api/tasks?today=junk')).status, 200);
+  }));
+
+test('due filters: results stay scoped to the owner', async () => {
+  const s = await startServer();
+  try {
+    const alice = client(s.base);
+    const bob = client(s.base);
+    await alice.signUp('alice', 'password123');
+    await bob.signUp('bobby', 'password123');
+    await alice.request('POST', '/api/tasks', { title: 'private', dueDate: '2026-05-01' });
+
+    for (const due of ['soon', 'overdue']) {
+      const today = due === 'soon' ? '2026-05-01' : '2026-06-01';
+      assert.deepEqual((await bob.request('GET', `/api/tasks?due=${due}&today=${today}`)).body, []);
+    }
+  } finally {
+    await s.close();
+  }
+});
+
+test('due date: database with priority but no due date is migrated and keeps its rows', () => {
+  const { file, cleanup } = tempDbFile();
+  try {
+    const old = new DatabaseSync(file);
+    old.exec(`
+      CREATE TABLE users (id INTEGER PRIMARY KEY, username TEXT UNIQUE NOT NULL,
+        password_hash TEXT NOT NULL, salt TEXT NOT NULL, created_at TEXT NOT NULL);
+      CREATE TABLE tasks (id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        title TEXT NOT NULL, description TEXT NOT NULL DEFAULT '', completed INTEGER NOT NULL DEFAULT 0,
+        created_at TEXT NOT NULL, updated_at TEXT NOT NULL,
+        priority TEXT NOT NULL DEFAULT 'P3' CHECK (priority IN ('P1', 'P2', 'P3')));
+      INSERT INTO users VALUES (1, 'alice', 'h', 's', 't');
+      INSERT INTO tasks VALUES (1, 1, 'legacy', 'd', 1, 't', 't', 'P1');
+    `);
+    old.close();
+
+    openDb(file).close();
+    const db = openDb(file);
+    try {
+      const row = db.prepare('SELECT title, completed, priority, due_date FROM tasks').get();
+      assert.deepEqual({ ...row }, { title: 'legacy', completed: 1, priority: 'P1', due_date: null });
+    } finally {
+      db.close();
+    }
+  } finally {
+    cleanup();
   }
 });
 

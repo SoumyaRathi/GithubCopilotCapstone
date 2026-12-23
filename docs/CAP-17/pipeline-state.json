@@ -1,0 +1,132 @@
+{
+  "storyId": "CAP-17",
+  "currentStage": "07",
+  "updatedAt": "2026-12-23T20:19:46+05:30",
+  "context": {
+    "jiraStatus": "To Do",
+    "repository": "SoumyaRathi/GithubCopilotCapstone",
+    "baseBranch": "main"
+  },
+  "stages": [
+    {
+      "stage": "requirements",
+      "status": "approved",
+      "approval": "approved",
+      "approver": "User (explicit approval in conversation)",
+      "artifact": "docs/CAP-17/01-requirements.md",
+      "updated": "2026-12-23T20:04:52+05:30"
+    },
+    {
+      "stage": "architecture",
+      "status": "approved",
+      "approval": "approved",
+      "approver": "User (explicit approval in conversation)",
+      "artifact": "docs/CAP-17/02-architecture.md",
+      "updated": "2026-12-23T20:08:42+05:30"
+    },
+    {
+      "stage": "design-review",
+      "status": "approved",
+      "approval": "approved",
+      "approver": "User (explicit approval in conversation)",
+      "artifact": "docs/CAP-17/03-design-review.md",
+      "updated": "2026-12-23T20:09:34+05:30"
+    },
+    {
+      "stage": "implementation-planner",
+      "status": "approved",
+      "approval": "approved",
+      "approver": "User (explicit approval in conversation)",
+      "artifact": "docs/CAP-17/04-impl-plan.md",
+      "updated": "2026-12-23T20:10:27+05:30"
+    },
+    {
+      "stage": "implementation",
+      "status": "approved",
+      "approval": "approved",
+      "approver": "User (explicit approval in conversation)",
+      "artifact": "docs/CAP-17/05-implementation-summary.md",
+      "updated": "2026-12-23T20:17:32+05:30"
+    },
+    {
+      "stage": "code-review",
+      "status": "approved",
+      "approval": "approved",
+      "approver": "User (explicit approval in conversation)",
+      "artifact": "docs/CAP-17/06-code-review.md",
+      "updated": "2026-12-23T20:19:46+05:30"
+    },
+    {
+      "stage": "verification",
+      "status": "approved",
+      "approval": "approved",
+      "approver": "User (explicit approval in conversation)",
+      "artifact": "docs/CAP-17/07-verification-report.md",
+      "updated": "2026-12-23T20:22:21+05:30"
+    }
+  ],
+  "risks": [
+    "Test scenarios and Phase 1 impacted files list are missing from CAP-17.",
+    "Server date may differ from the user's local date.",
+    "Schema migration must preserve existing data."
+  ],
+  "history": [
+    {
+      "stage": "requirements",
+      "status": "approved",
+      "artifact": "docs/CAP-17/01-requirements.md",
+      "approver": "User (explicit approval in conversation)",
+      "evidence": "User message: \"Approve CAP-17 requirements\".",
+      "timestamp": "2026-12-23T20:04:52+05:30"
+    },
+    {
+      "stage": "architecture",
+      "status": "approved",
+      "artifact": "docs/CAP-17/02-architecture.md",
+      "approver": "User (explicit approval in conversation)",
+      "evidence": "User message: \"Approve CAP-17 architecture\".",
+      "timestamp": "2026-12-23T20:08:42+05:30"
+    },
+    {
+      "stage": "design-review",
+      "status": "approved",
+      "artifact": "docs/CAP-17/03-design-review.md",
+      "approver": "User (explicit approval in conversation)",
+      "evidence": "User message: \"Approve CAP-17 design review\".",
+      "timestamp": "2026-12-23T20:09:34+05:30"
+    },
+    {
+      "stage": "implementation-planner",
+      "status": "approved",
+      "artifact": "docs/CAP-17/04-impl-plan.md",
+      "approver": "User (explicit approval in conversation)",
+      "evidence": "User message: \"Approve CAP-17 implementation plan\".",
+      "timestamp": "2026-12-23T20:10:27+05:30"
+    },
+    {
+      "stage": "implementation",
+      "status": "approved",
+      "artifact": "docs/CAP-17/05-implementation-summary.md",
+      "approver": "User (explicit approval in conversation)",
+      "evidence": "User message: \"Approve CAP-17 implementation\".",
+      "timestamp": "2026-12-23T20:17:32+05:30"
+    },
+    {
+      "stage": "code-review",
+      "status": "approved",
+      "artifact": "docs/CAP-17/06-code-review.md",
+      "approver": "User (explicit approval in conversation)",
+      "evidence": "User message: \"Approve CAP-17 code review\".",
+      "timestamp": "2026-12-23T20:19:46+05:30"
+    },
+    {
+      "stage": "verification",
+      "status": "approved",
+      "artifact": "docs/CAP-17/07-verification-report.md",
+      "approver": "User (explicit approval in conversation)",
+      "evidence": "User message: \"Approve CAP-17 release readiness and create the PR to SoumyaRathi/GithubCopilotCapstone, base main, using gh\".",
+      "timestamp": "2026-12-23T20:22:21+05:30"
+    }
+  ],
+  "nextAction": "Awaiting release-readiness approval of CAP-17 verification."
+}

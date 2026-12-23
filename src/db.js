@@ -23,7 +23,8 @@ CREATE TABLE IF NOT EXISTS tasks (
   completed INTEGER NOT NULL DEFAULT 0,
   created_at TEXT NOT NULL,
   updated_at TEXT NOT NULL,
-  priority TEXT NOT NULL DEFAULT 'P3' CHECK (priority IN ('P1', 'P2', 'P3'))
+  priority TEXT NOT NULL DEFAULT 'P3' CHECK (priority IN ('P1', 'P2', 'P3')),
+  due_date TEXT
 );
 CREATE INDEX IF NOT EXISTS idx_tasks_user ON tasks(user_id, created_at DESC);
 `;
@@ -35,6 +36,9 @@ function migrate(db) {
     db.exec(
       "ALTER TABLE tasks ADD COLUMN priority TEXT NOT NULL DEFAULT 'P3' CHECK (priority IN ('P1', 'P2', 'P3'))"
     );
+  }
+  if (!columns.some((c) => c.name === 'due_date')) {
+    db.exec('ALTER TABLE tasks ADD COLUMN due_date TEXT');
   }
 }
 

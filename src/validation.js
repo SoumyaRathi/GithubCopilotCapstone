@@ -40,34 +40,58 @@ function validatePriority(priority) {
   return priority;
 }
 
-// Create: description and priority optional, default to '' and 'P3'.
+const DATE_PATTERN = /^[1-9]\d{3}-\d{2}-\d{2}$/;
+
+// The round trip rejects impossible dates such as 2026-02-30.
+function validateDate(value, name) {
+  const message = `${name} must be a valid date (YYYY-MM-DD)`;
+  if (typeof value !== 'string' || !DATE_PATTERN.test(value)) fail(message);
+  const parsed = new Date(`${value}T00:00:00Z`);
+  if (Number.isNaN(parsed.getTime()) || !parsed.toISOString().startsWith(value)) fail(message);
+  return value;
+}
+
+// null and '' both mean "no due date".
+function validateDueDate(dueDate) {
+  return dueDate === null || dueDate === '' ? null : validateDate(dueDate, 'dueDate');
+}
+
+const DUE_FILTERS = ['soon', 'overdue'];
+
+// Create: description, priority and dueDate optional, default to '', 'P3' and null.
 function validateNewTask(body) {
   if (!isObject(body)) fail('Request body must be a JSON object');
   return {
     title: validateTitle(body.title),
     description: body.description === undefined ? '' : validateDescription(body.description),
     priority: body.priority === undefined ? 'P3' : validatePriority(body.priority),
+    dueDate: body.dueDate === undefined ? null : validateDueDate(body.dueDate),
   };
 }
 
-// Update (DR-1): title required; omitted description and priority are preserved (undefined);
-// '' clears the description.
+// Update (DR-1): title required; omitted description, priority and dueDate are preserved
+// (undefined); '' clears the description; '' or null clears the due date.
 function validateTaskUpdate(body) {
   if (!isObject(body)) fail('Request body must be a JSON object');
   return {
     title: validateTitle(body.title),
     description: body.description === undefined ? undefined : validateDescription(body.description),
     priority: body.priority === undefined ? undefined : validatePriority(body.priority),
+    dueDate: body.dueDate === undefined ? undefined : validateDueDate(body.dueDate),
   };
 }
 
 // Repeated or bracketed parameters arrive as arrays/objects and are rejected.
 function validateListQuery(query) {
-  const { priority, sort } = query;
+  const { priority, sort, due, today } = query;
   if (sort !== undefined && sort !== 'priority') fail('sort must be priority');
+  if (due !== undefined && !DUE_FILTERS.includes(due)) fail('due must be soon or overdue');
   return {
     priority: priority === undefined ? undefined : validatePriority(priority),
     sort,
+    due,
+    // The client's local date; the server's own date is never used.
+    today: due === undefined ? undefined : validateDate(today, 'today'),
   };
 }
 
