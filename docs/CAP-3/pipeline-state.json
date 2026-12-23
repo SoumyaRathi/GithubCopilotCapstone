@@ -1,7 +1,7 @@
 {
   "storyId": "CAP-3",
   "currentStage": "08",
-  "updatedAt": "2026-12-23T19:28:20+05:30",
+  "updatedAt": "2026-12-23T19:33:21+05:30",
   "context": {
     "jiraStatus": "To Do",
     "repositoryStatus": "workspace is not a Git repository; PR prepared from a temporary clone",
@@ -64,8 +64,22 @@
       "approver": "User (explicit approval in conversation)",
       "artifact": "docs/CAP-3/07-verification-report.md",
       "updated": "2026-12-23T19:28:20+05:30"
+    },
+    {
+      "stage": "pr-creator",
+      "status": "approved",
+      "approval": "approved",
+      "approver": "User (release readiness approval and PR request)",
+      "artifact": "docs/CAP-3/08-pr-summary.md",
+      "updated": "2026-12-23T19:33:21+05:30"
     }
   ],
+  "pullRequest": {
+    "number": 4,
+    "url": "https://github.com/SoumyaRathi/GithubCopilotCapstone/pull/4",
+    "headBranch": "feature/CAP-3-todo-priorities",
+    "featureCommit": "831e97e1abdf2995c23e84f69162500c2e983c43"
+  },
   "risks": [
     "Test scenarios and Phase 1 impacted files list are missing from CAP-3.",
     "Schema migration must preserve existing data.",
@@ -127,7 +141,15 @@
       "approver": "User (explicit approval in conversation)",
       "evidence": "User message: \"Approve CAP-3 release readiness and create the PR to SoumyaRathi/GithubCopilotCapstone, base main\".",
       "timestamp": "2026-12-23T19:28:20+05:30"
+    },
+    {
+      "stage": "pr-creator",
+      "status": "approved",
+      "artifact": "docs/CAP-3/08-pr-summary.md",
+      "approver": "User (release readiness approval and PR request)",
+      "evidence": "https://github.com/SoumyaRathi/GithubCopilotCapstone/pull/4",
+      "timestamp": "2026-12-23T19:33:21+05:30"
     }
   ],
-  "nextAction": "Create the pull request (stage 08)."
+  "nextAction": "Pipeline complete. Review and merge PR #4 manually."
 }
