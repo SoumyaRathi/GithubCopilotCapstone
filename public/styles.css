@@ -5,6 +5,7 @@ label { display: flex; flex-direction: column; gap: .25rem; font-size: .9rem; }
 input, textarea, select { padding: .5rem; font: inherit; }
 .list-controls { margin-bottom: 1rem; flex-wrap: wrap; }
 .priority { font-size: .8rem; font-weight: 600; color: #333; }
+.due { font-size: .8rem; color: #333; }
 button { padding: .5rem .9rem; cursor: pointer; }
 .row { display: flex; gap: .5rem; align-items: center; }
 .between { justify-content: space-between; margin-bottom: 1rem; }
