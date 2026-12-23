@@ -1,6 +1,10 @@
 # CAP-3 — Pull Request Summary
 
-**Status:** Pull request open
+**Status:** Merged
+
+## Merge
+
+Merged into `main` at the user's request ("ok please merge the code except .cache folder") on 2026-12-23T14:16:22Z. Merge commit: `d0ad3702f56b635c388771e2e35f1e3978d057ea`. The merge changed nothing under `.cache`. `npm test` on a fresh clone of `main`: 28 passed.
 
 | Field | Value |
 |---|---|
@@ -38,4 +42,4 @@ See the PR description: open manual checks, CR-1 and CR-2.
 | Evidence | https://github.com/SoumyaRathi/GithubCopilotCapstone/pull/4 |
 | Timestamp | 2026-12-23T19:33:21+05:30 |
 
-Review and merge are manual.
+No GitHub review was recorded on the PR before the merge.
