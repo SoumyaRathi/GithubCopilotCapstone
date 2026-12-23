@@ -22,10 +22,21 @@ CREATE TABLE IF NOT EXISTS tasks (
   description TEXT NOT NULL DEFAULT '',
   completed INTEGER NOT NULL DEFAULT 0,
   created_at TEXT NOT NULL,
-  updated_at TEXT NOT NULL
+  updated_at TEXT NOT NULL,
+  priority TEXT NOT NULL DEFAULT 'P3' CHECK (priority IN ('P1', 'P2', 'P3'))
 );
 CREATE INDEX IF NOT EXISTS idx_tasks_user ON tasks(user_id, created_at DESC);
 `;
+
+// CREATE TABLE IF NOT EXISTS does not add columns to existing databases.
+function migrate(db) {
+  const columns = db.prepare('PRAGMA table_info(tasks)').all();
+  if (!columns.some((c) => c.name === 'priority')) {
+    db.exec(
+      "ALTER TABLE tasks ADD COLUMN priority TEXT NOT NULL DEFAULT 'P3' CHECK (priority IN ('P1', 'P2', 'P3'))"
+    );
+  }
+}
 
 // filename may be ':memory:' or a file path; parent directories are created.
 function openDb(filename) {
@@ -35,6 +46,7 @@ function openDb(filename) {
   const db = new DatabaseSync(filename);
   db.exec('PRAGMA foreign_keys = ON');
   db.exec(SCHEMA);
+  migrate(db);
   return db;
 }
 

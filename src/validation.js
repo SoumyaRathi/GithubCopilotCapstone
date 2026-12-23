@@ -33,21 +33,41 @@ function validateDescription(description) {
   return description;
 }
 
-// Create: description optional, defaults to ''.
+const PRIORITIES = ['P1', 'P2', 'P3'];
+
+function validatePriority(priority) {
+  if (!PRIORITIES.includes(priority)) fail('Priority must be P1, P2 or P3');
+  return priority;
+}
+
+// Create: description and priority optional, default to '' and 'P3'.
 function validateNewTask(body) {
   if (!isObject(body)) fail('Request body must be a JSON object');
   return {
     title: validateTitle(body.title),
     description: body.description === undefined ? '' : validateDescription(body.description),
+    priority: body.priority === undefined ? 'P3' : validatePriority(body.priority),
   };
 }
 
-// Update (DR-1): title required; omitted description is preserved (undefined); '' clears it.
+// Update (DR-1): title required; omitted description and priority are preserved (undefined);
+// '' clears the description.
 function validateTaskUpdate(body) {
   if (!isObject(body)) fail('Request body must be a JSON object');
   return {
     title: validateTitle(body.title),
     description: body.description === undefined ? undefined : validateDescription(body.description),
+    priority: body.priority === undefined ? undefined : validatePriority(body.priority),
+  };
+}
+
+// Repeated or bracketed parameters arrive as arrays/objects and are rejected.
+function validateListQuery(query) {
+  const { priority, sort } = query;
+  if (sort !== undefined && sort !== 'priority') fail('sort must be priority');
+  return {
+    priority: priority === undefined ? undefined : validatePriority(priority),
+    sort,
   };
 }
 
@@ -66,6 +86,7 @@ module.exports = {
   validateCredentials,
   validateNewTask,
   validateTaskUpdate,
+  validateListQuery,
   validateStatus,
   validateId,
 };
